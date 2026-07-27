@@ -18,8 +18,6 @@ Framework kiểm thử tự động mobile (Android / iOS) xây dựng trên **A
 9. [Báo cáo Allure](#-báo-cáo-allure)
 10. [Logging & Debug](#-logging--debug)
 11. [Troubleshooting](#-troubleshooting)
-12. [Quy tắc đóng góp](#-quy-tắc-đóng-góp)
-13. [Liên hệ bàn giao](#-liên-hệ-bàn-giao)
 
 ---
 
@@ -429,37 +427,3 @@ Rồi đặt `APPIUM_DRIVER_LOCAL_SERVICE = false` để framework dùng Appium 
 | Allure report rỗng | Chạy `mvn` ở folder khác / xoá `aspectjweaver` | Chạy ở project root, không xoá `argLine` trong [pom.xml](pom.xml) |
 | Test pass nhưng không có screenshot | `SCREENSHOT_FAIL/PASS=false` | Bật trong [config.properties](src/test/resources/configs/config.properties) |
 | `adb devices` không thấy emulator | ADB server bị treo | `adb kill-server && adb start-server` |
-
----
-
-## 🤝 Quy tắc đóng góp
-
-1. Tạo branch từ `main`: `feature/<ticket>-<mô-tả-ngắn>`.
-2. **KHÔNG** dùng `System.out.println` → dùng `LogUtils`.
-3. **KHÔNG** dùng `Thread.sleep` → dùng wait trong `MobileUI`.
-4. Mọi method Page Object phải có `@Step("...")` để hiển thị trong Allure.
-5. Locator viết bằng `@AndroidFindBy` / `@iOSXCUITFindBy`, không hardcode trong test class.
-6. Đặt tên test: `testXxx_<điều-kiện>_<kết-quả-mong-đợi>`.
-7. Trước khi tạo PR:
-   ```bash
-   mvn clean compile
-   mvn test -Dtest=<TestVừaSửa>
-   ```
-8. PR phải có: ticket, file thay đổi, kết quả chạy local (screenshot Allure).
-
----
-
-## 📞 Liên hệ bàn giao
-
-| Hạng mục | Người phụ trách | Ghi chú |
-|---|---|---|
-| Framework core | _<điền tên>_ | DriverManager, BaseTest, MobileUI |
-| Test data & device profile | _<điền tên>_ | `configs/`, `test_data/` |
-| CI/CD pipeline | _<điền tên>_ | Jenkins / GitHub Actions |
-| Báo cáo Allure / Dashboard | _<điền tên>_ | |
-
-> **Khi gặp vướng mắc:** đọc lại mục [Troubleshooting](#-troubleshooting) → check log trong `exports/logs/` → screenshot/video trong `exports/` → ping người phụ trách module tương ứng.
-
----
-
-_Last updated: 2026-05 — phiên bản bàn giao cho thành viên mới._
