@@ -2,10 +2,6 @@
 
 <suite name="Suite Regression Test" verbose="1">
 
-    <!--    <listeners>-->
-    <!--        <listener class-name="listener.TestListener"/>-->
-    <!--    </listeners>-->
-
     <parameter name="platformName" value="Android"/>
     <parameter name="platformVersion" value="16"/>
     <parameter name="deviceName" value="pixel9"/>
@@ -19,7 +15,7 @@
 
     <test name="Taurus App Test">
         <classes>
-            <class name="testcases.MenuTest"/>
+            <class name="com.automation.taurus.tests.MenuTest"/>
         </classes>
     </test>
 </suite>
